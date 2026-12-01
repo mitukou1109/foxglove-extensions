@@ -84,12 +84,21 @@ function ParameterTogglePanel({ context }: { context: PanelExtensionContext }): 
       ? checked
         ? config.trueLabel
         : config.falseLabel
-      : parameterName
-        ? "Boolean parameter unavailable"
-        : "Set a parameter name in panel settings";
+      : "N/A";
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: 12 }}>
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "100%",
+        boxSizing: "border-box",
+        gap: 8,
+        padding: 12,
+        overflow: "hidden",
+      }}
+    >
       <button
         type="button"
         role="switch"
@@ -106,18 +115,33 @@ function ParameterTogglePanel({ context }: { context: PanelExtensionContext }): 
           justifyContent: checked ? "flex-end" : "flex-start",
           alignItems: "center",
           flex: "0 0 auto",
-          width: 36,
-          height: 20,
-          padding: 2,
+          width: 64,
+          height: 36,
+          padding: 4,
           border: 0,
-          borderRadius: 10,
+          borderRadius: 18,
           backgroundColor: checked ? "#6850db" : "#727278",
           opacity: typeof value === "boolean" ? 1 : 0.5,
         }}
       >
-        <span style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: "white" }} />
+        <span style={{ width: 28, height: 28, borderRadius: "50%", backgroundColor: "white" }} />
       </button>
-      <span>{label}</span>
+      <span
+        style={{
+          fontFamily: '"IBM Plex Mono", monospace',
+          fontSize: 36,
+          fontWeight: 600,
+          fontFeatureSettings: '"tnum", "calt" 0',
+          letterSpacing: "-0.025em",
+          lineHeight: 1.167,
+          minWidth: 0,
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "pre",
+        }}
+      >
+        {label}
+      </span>
     </div>
   );
 }
